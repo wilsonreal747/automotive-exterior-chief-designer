@@ -1,39 +1,17 @@
 # 按产物调度技能
 
-## Vizcom 视频补镜与参考运动
+| 任务 | 选用能力 |
+| --- | --- |
+| 项目表达、现行车型基准 | automotive-exterior-chief-designer |
+| 对标、拉片、来源记录 | automotive-reference-library；需提取原片时按任务用 learn-video-knowledge / douyin-video-learning |
+| 实拍剪辑、音画分轨 | 现有剪辑工程；wilson-video-director / video-use；音源按需用 media-use |
+| 镜头规划、程序化动效 | video-shotcraft；现有 HyperFrames 或 Remotion 工程沿用同一体系 |
+| 风格提炼、新图示意 | style-sampling / reverse-any-video；车型图按需用 automotive-image-edit |
 
-需要用本地短片和车型图片生成镜头时，调用 [Vizcom 视频 MCP 与 Skill](https://github.com/wilsonreal747/vizcom-mcp/blob/main/docs/ANIMATE.md)。先上传 H.264 MP4、导入图片，再把返回的素材 ID 接入 Animate；按镜头任务明确画幅、Fast/Pro、音频开关和时长。现有节点通过 update_animate 修改并回读，不用重新建节点代替参数修改。生成另行提交，保存 outputId，查询同一任务后下载 MP4；超时不重复付费。
+交接只带任务、素材、改项、锁定项、时间段、输出规格与验收条件。加载实际需要的能力，沿现有工程和许可；商业项目先核第三方素材与组件的使用范围。
 
-工具接受非分片单视频轨 MP4，最大 256 MiB、30 秒、单边 4096 像素，不自动转码。Fast 5–15 秒，Pro 4–15 秒；Fast 音频的界面描述与实测存在差异，必须检查文件音轨。镜头是否成立仍由导演审查；四项参数写入、文件可解码、设计保真分别验收。缺工具时报告当前宿主未加载，不接管窗口。
+## Vizcom 补镜
 
-这些名称是可发现的候选能力，不代表所有设备都已安装、具备授权或完成实测。执行前枚举宿主技能并读取所选 SKILL.md，核输入、工具、许可与实际版本。表中的外部技能不随本包分发；缺失时用同类能力或交付可执行方案，不自动安装、购买或上传素材。
-
-| 需要的结果 | 优先发现的能力 | 交给它什么 | 收回并验什么 |
-| --- | --- | --- | --- |
-| 项目表达与车型基准 | automotive-exterior-chief-designer | 用途、现行方案、受众、必须保留的设计 | 表达优先级、冻结项、可变项 |
-| 对标与轻量参考索引 | automotive-reference-library + 可用搜索工具 | 检索维度、原有评价、表达缺口 | 原始链接、筛选理由、可迁移关系；实际打开核原片 |
-| 下载、转写与关键画面学习 | learn-video-knowledge 或 douyin-video-learning | 原帖、允许保存位置、需要分析的段落 | 原片/转写/截图及覆盖状态；避免只凭逐字稿拉片 |
-| 常规实拍剪辑 | 现有剪辑器；可选 wilson-video-director / video-use | 素材 ID、选段、音乐、剪辑意图、输出要求 | 时间线、预览、可编辑工程；实际音画、素材引用与车型保真 |
-| 动效镜头规划 | video-shotcraft；可选 onetake | 设计证据、已选视觉语法、时长与音效需求 | 可执行镜头卡或短样；不得把产品网页模板硬套汽车 |
-| 字幕、蒙版、图形和程序化合成 | hyperframes + hyperframes-registry + hyperframes-cli，或 Remotion 技能 | 已批准素材、明确时间段、画幅、节奏点、透明叠加要求 | 可编辑合成与渲染；先短样，再全片，查字幕遮挡和同步 |
-| 现有 React 视频工程 | remotion-best-practices / remotion-render，按需 remotion-captions 等 | 工程、组件需求、素材与输出参数 | 可复现构建与帧预览；不为调用技能擅自迁移框架 |
-| 音乐、音效、配音与补镜 | media-use 或已授权素材服务 | 情绪、动作、时长、使用范围、预算 | 来源及许可、文件与版本；核与动作的关系 |
-| 参考风格提炼或可编辑复现 | style-sampling / reverse-any-video | 获准使用的参考、需要借用的结构、排除项 | 结构模板或拆解；核实际权益，不默认有 Pro 授权 |
-| 必要的新图或功能示意 | automotive-image-edit / 可用图像工具 | 车型基准、变化区域、授权边界 | 逐镜核比例、轮数、灯型、曲面和标志；探索不是实测证据 |
-
-## 调用顺序与交接
-
-1. 先选表达和素材，不先选渲染器。纯实拍裁切用现有编辑器；只有需要程序化字幕/蒙版/动效时才加载相应引擎。
-2. 使用一个简短交接包：任务、输入文件或来源 ID、可改与不可改、时间段、目标产物、验收条件。工具缺失要返回缺什么和已完成什么。
-3. 接收结果后由导演核镜头和音画，由主设核设计证据。工具输出成功不等于影片成立。失败保留原工程和日志，从失败环节恢复，不重做已合格素材。
-4. 不需要全部技能都调用。尊重用户选择与原工程体系，不因工具默认值改变画幅、添加配音或套用语音剪辑规则到无对白的汽车片。
-
-## 外部能力入口与许可
-
-- HyperFrames 的安装、用量和运行方式按其官方入口 https://hyperframes.heygen.com/ 、上游 https://github.com/heygen-com/hyperframes 与已安装技能核对；本包不包含其代码、组件或付费权益。
-- Remotion 的上游为 https://github.com/remotion-dev/remotion ，用前核当前许可及对应工程版本。
-- video-shotcraft 的作者入口为 https://vincentwei1021.github.io/video-shotcraft/ ，镜头素材与依赖按原许可处理。
-- onetake 本机来源标注作者 feitangyuan、PolyForm Noncommercial 1.0.0；商业汽车用途先核许可，不将“已安装”等同可商用。
-- 其余名称按宿主实际安装来源确认，未找到可信上游时不生成下载地址。个人自用导演与学习技能只是可选适配器，公开包不依赖私人知识库访问。
-
-版本证据记在项目交接记录：技能/工具版本、环境、实际执行步骤、短样结果。此表为接口级调度，不宣称已验证所有跨工具组合。
+1. 按 [迭代 SOP](revision-workflow.md) 选短视频和设计/材质图；把素材 ID 接入 Animate。提示词写本轮的一件事。参数记录画幅、时长、Fast/Pro 与音频开关。
+2. 按同提示、同素材、同参数投 2–3 条。保存每条 outputId；只读同一任务到成功/失败，再下载 MP4。已确认提交的任务遇等待就查状态。
+3. 工具调用、上传规格和参数取 [Vizcom 视频 MCP](https://github.com/wilsonreal747/vizcom-mcp/blob/main/docs/ANIMATE.md) 及当前宿主 schema；更新已有节点时先回读版本。下载后查视频和音轨实际规格，按 [影片验收](film-qa.md) 择片。
